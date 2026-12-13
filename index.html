@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Fernando Rivera</title>
+<meta name="claude:search" content="Dark portfolio page for Fernando Rivera, a UX leader and technical game designer. A list of selected work (FIFA World Cup Launch Edition, Tony Hawk's Pro Skater 3+4, World of Warcraft: Forever, Microsoft Solitaire) shown as slate rows that turn yellow and expand to reveal image placeholders and notes when clicked.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  box-sizing:border-box;color-scheme:dark;
+  --bg:#0d0d0d;--row:#33363f;--row-hover:#3e424d;--yellow:#e0c31b;--ink:#0d0d0d;
+  --white:#f4f5f8;--muted:#aab0bf;--line:#2a2b30;
+  padding-top:env(safe-area-inset-top,0px);
+  font-family:"Inter Tight","Helvetica Neue",Arial,sans-serif;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--white);padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+main{max-width:1200px;margin:0 auto;padding:0 16px}
+h1{margin:0;padding:28px 44px 20px;font-size:1.65rem;font-weight:500;letter-spacing:-.01em}
+ul{list-style:none;margin:0;padding:0;display:grid;gap:20px}
+.row{background:var(--row);color:var(--white);transition:background .2s ease,color .2s ease}
+.row:hover{background:var(--row-hover)}
+.row.open{background:var(--yellow);color:var(--ink)}
+.head{all:unset;box-sizing:border-box;display:block;width:100%;cursor:pointer;padding:18px 54px 22px}
+.head:focus-visible{outline:2px solid var(--white);outline-offset:-4px}
+.row.open .head:focus-visible{outline-color:var(--ink)}
+.title{display:block;font-size:1.6rem;font-weight:400;letter-spacing:-.015em;line-height:1.2}
+.co{display:block;margin-top:14px;font-size:.95rem;font-weight:500}
+.role{display:block;margin-top:14px;font-size:1rem;color:var(--muted)}
+.row.open .role{color:#2b2a14}
+.panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s ease}
+.row.open .panel{grid-template-rows:1fr}
+.inner{min-height:0;overflow:hidden;padding:0 44px}
+.row.open .inner{padding-bottom:14px}
+.ph{border:1px solid rgba(255,255,255,.55);
+  background:repeating-linear-gradient(135deg,rgba(255,255,255,.1) 0 1px,transparent 1px 12px),rgba(0,0,0,.14)}
+.row.open .ph{border-color:rgba(255,255,255,.7);background:repeating-linear-gradient(135deg,rgba(255,255,255,.18) 0 1px,transparent 1px 12px),rgba(0,0,0,.08)}
+.feature{width:100%;max-width:960px;aspect-ratio:8/3;margin:20px auto 0}
+.cap{font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;margin:0}
+.feature+.cap{text-align:center;margin:26px 0 22px}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.gallery .ph{aspect-ratio:2/1}
+.gallery .cap{margin-top:10px}
+.notes{margin:40px 0 0;padding-left:15px;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;line-height:1.3}
+footer{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:space-between;gap:16px;
+  padding:16px 35px calc(16px + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1px solid var(--line);
+  font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:#b9bfd0}
+@media (max-width:720px){
+  .head{padding:16px 22px 18px}.inner{padding:0 18px}h1{padding:24px 22px 16px}
+  .gallery{grid-template-columns:1fr}
+  footer{flex-direction:column;gap:2px;padding-left:22px;padding-right:22px}
+}
+@media (prefers-reduced-motion:reduce){.row,.panel{transition:none}}
+</style>
+</head>
+<body>
+<main>
+  <h1>Selected work</h1>
+  <ul id="list"></ul>
+</main>
+<footer><span>Fernando Rivera</span><span>UX leader and technical game designer</span></footer>
+<script>
+var projects=[
+ {t:"FIFA World Cup: Launch Edition",c:"Netflix",r:"Senior UX Designer"},
+ {t:"Tony Hawk’s Pro Skater 3+4",c:"Iron Galaxy Studios / Activision",r:"Lead UX Designer"},
+ {t:"World of Warcraft: Forever",c:"Iron Galaxy Studios / Blizzard",r:"Senior UX Designer"},
+ {t:"Microsoft Solitaire",c:"Microsoft",r:"Product Designer"}
+];
+var list=document.getElementById("list");
+projects.forEach(function(p,i){
+  var li=document.createElement("li");
+  li.className="row"+(i===1?" open":"");
+  li.innerHTML=
+   '<button class="head" aria-expanded="'+(i===1)+'" aria-controls="p'+i+'">'+
+     '<span class="title">'+p.t+'</span><span class="co">'+p.c+'</span><span class="role">'+p.r+'</span></button>'+
+   '<div class="panel" id="p'+i+'"'+(i===1?'':' inert')+'><div class="inner">'+
+     '<div class="ph feature"></div><p class="cap">Featured image placeholder</p>'+
+     '<div class="gallery">'+[1,2,3].map(function(n){return '<div><div class="ph"></div><p class="cap">Gallery image '+n+' placeholder</p></div>';}).join("")+'</div>'+
+     '<ul class="notes" style="display:block"><li>Add the project challenge</li><li>Describe the UX contribution</li><li>Add the outcome or impact</li></ul>'+
+   '</div></div>';
+  list.appendChild(li);
+});
+list.addEventListener("click",function(e){
+  var b=e.target.closest(".head");if(!b)return;
+  var row=b.parentNode,willOpen=!row.classList.contains("open");
+  list.querySelectorAll(".row").forEach(function(r){
+    var o=r===row&&willOpen;
+    r.classList.toggle("open",o);
+    r.querySelector(".head").setAttribute("aria-expanded",o);
+    var pn=r.querySelector(".panel");if(o)pn.removeAttribute("inert");else pn.setAttribute("inert","");
+  });
+});
+</script>
+</body>
+</html>
