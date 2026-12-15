@@ -2,9 +2,23 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Fernando Rivera</title>
+<title>Fernando Rivera | UX Designer, Games</title>
 <meta name="description" content="Fernando Rivera, UX leader and technical game designer. Selected work: Tony Hawk’s Pro Skater 3+4, FIFA World Cup: Launch Edition, World of Warcraft: Forever and Microsoft Solitaire.">
 <link rel="icon" href="data:,">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Fernando Rivera">
+<meta property="og:title" content="Fernando Rivera | UX Designer, Games">
+<meta property="og:description" content="UX leader and technical game designer. Work on Tony Hawk's Pro Skater 3+4, FIFA World Cup: Launch Edition, World of Warcraft: Forever and Microsoft Solitaire.">
+<meta property="og:url" content="https://burritobushido.github.io/Portfolio/">
+<meta property="og:image" content="https://burritobushido.github.io/Portfolio/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Fernando Rivera, UX leader and technical game designer, over key art from his shipped games">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Fernando Rivera | UX Designer, Games">
+<meta name="twitter:description" content="UX leader and technical game designer. Selected work across console, PC, TV and mobile.">
+<meta name="twitter:image" content="https://burritobushido.github.io/Portfolio/og-image.jpg">
+
 <meta name="claude:search" content="Dark portfolio page for Fernando Rivera, a UX leader and technical game designer. Selected work as expandable rows: Tony Hawk’s Pro Skater 3+4, FIFA World Cup: Launch Edition, World of Warcraft: Forever, Microsoft Solitaire and Microsoft Ultimate Word Games, each with a short role summary and highlights, plus wireframes and shipped screens that open full size.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
@@ -306,6 +320,13 @@ list.addEventListener("click",function(e){
     r.querySelector(".head").setAttribute("aria-expanded",o);
     var pn=r.querySelector(".panel");if(o)pn.removeAttribute("inert");else pn.setAttribute("inert","");
   });
+  /* While the panels animate, keep the clicked row from ending up above the top of the screen */
+  var t0=Date.now();
+  (function keep(){
+    var d=row.getBoundingClientRect().top-16;
+    if(d<0)window.scrollBy(0,d);
+    if(Date.now()-t0<450)requestAnimationFrame(keep);
+  })();
 });
 var pageBg=document.getElementById("pagebg");
 function setBg(src,op){if(src){pageBg.style.backgroundImage='url('+src+')';pageBg.style.opacity=op||".2";}else{pageBg.style.opacity="0";}}
