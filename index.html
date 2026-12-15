@@ -18,7 +18,6 @@
 <meta name="twitter:title" content="Fernando Rivera | UX Designer, Games">
 <meta name="twitter:description" content="UX leader and technical game designer. Selected work across console, PC, TV and mobile.">
 <meta name="twitter:image" content="https://burritobushido.github.io/Portfolio/og-image.jpg">
-
 <meta name="claude:search" content="Dark portfolio page for Fernando Rivera, a UX leader and technical game designer. Selected work as expandable rows: Tony Hawk’s Pro Skater 3+4, FIFA World Cup: Launch Edition, World of Warcraft: Forever, Microsoft Solitaire and Microsoft Ultimate Word Games, each with a short role summary and highlights, plus wireframes and shipped screens that open full size.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
@@ -31,21 +30,23 @@
   font-family:"Inter Tight","Helvetica Neue",Arial,sans-serif;
 }
 *,*::before,*::after{box-sizing:inherit}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scrollbar-gutter:stable;overflow-y:scroll;scrollbar-width:thin;scrollbar-color:#4a4c57 var(--bg)}
 body{margin:0;background:var(--bg);color:var(--white);padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 main{position:relative;z-index:1;max-width:1200px;margin:0 auto;padding:0 16px}
 h1{margin:0;padding:28px 44px 20px;font-size:1.65rem;font-weight:500;letter-spacing:-.01em}
 ul{list-style:none;margin:0;padding:0;display:grid;gap:20px}
-.row{position:relative;background:var(--row);color:var(--white);transition:background .2s ease,color .2s ease}
+.row{position:relative;contain:paint;background:var(--row);color:var(--white);transition:background .2s ease,color .2s ease}
 .row::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--yellow);transform:scaleY(0);transform-origin:center;transition:transform .2s ease;pointer-events:none}
 .row:hover::before,.row:has(.head:focus-visible)::before{transform:scaleY(1)}
 .row.open::before{transform:scaleY(0)}
 .pf{position:absolute;right:54px;bottom:22px;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .row.open .pf{color:#4d4716}
 .pf:empty{display:none}
-.row:hover{background:var(--row-hover)}
+.row{box-shadow:inset 0 0 0 1px rgba(255,255,255,.09)}
+.row:hover{background:var(--row-hover);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+.row.open{box-shadow:inset 0 0 0 1px rgba(13,13,13,.16)}
 .row.open{background:var(--yellow);color:var(--ink)}
-.pagebg{position:fixed;inset:0;z-index:0;background:center/cover no-repeat;opacity:0;transition:opacity .6s ease;pointer-events:none}
+.pagebg{position:fixed;inset:0;z-index:0;background:center/cover no-repeat;opacity:0;transition:opacity .6s ease;pointer-events:none;will-change:opacity;transform:translateZ(0);backface-visibility:hidden}
 @media (prefers-reduced-motion:reduce){.pagebg{transition:none}}
 .head{all:unset;box-sizing:border-box;display:block;width:100%;cursor:pointer;padding:18px 54px 22px;position:relative}
 .head:focus-visible{outline:2px solid var(--white);outline-offset:-4px}
